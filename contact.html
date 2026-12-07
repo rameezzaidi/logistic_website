@@ -5,10 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Contact | TIG Group</title>
 <meta name="description" content="Contact TIG Group sales.">
-<script>try{var d=document.documentElement;d.classList.add('js');var t=localStorage.getItem('tig_t'),m=localStorage.getItem('tig_m');if(t)d.dataset.t=t;if(m)d.dataset.m=m;}catch(e){}</script>
+<script>try{var d=document.documentElement;d.classList.add('js');try{if(sessionStorage.getItem('tig_pre'))d.classList.add('nopre');}catch(e){}var t=localStorage.getItem('tig_t'),m=localStorage.getItem('tig_m');if(t)d.dataset.t=t;if(m)d.dataset.m=m;}catch(e){}</script>
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
+<div class="pre" id="pre"><div class="pre-in"><i>T</i><span>TIG</span><div class="pre-bar"><b></b></div></div></div>
 <!-- Fixed top area: demo switcher + navigation. Delete the demo-switcher div to remove the demo bar. -->
 <div class="topfix" id="topfix">
 <div id="demo-switcher"></div>
