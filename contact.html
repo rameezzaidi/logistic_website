@@ -19,6 +19,7 @@
   <nav>
     <a class="logo" href="index.html"><img class="lmark" src="assets/logo-mark.png" alt="TIG Group logo"><span>TIG</span></a>
     <div class="menu" id="menu"><a href="index.html">Home</a><a href="about.html">About</a><a href="divisions.html">Divisions</a><a href="logistics.html">Logistics</a><a href="customs.html">Customs</a><a href="contact.html" class="act">Contact</a></div>
+    <a class="plogin" href="portal/login.php">Customer Login</a>
     <a class="btn sm" href="contact.html">Get a Quote <svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     <button class="burger" id="burger" aria-label="Menu">&#9776;</button>
   </nav>
@@ -31,7 +32,7 @@
   <h1>Let's talk about your shipment</h1><p class="sub">Share your requirement and our team will reply within two working days.</p></div></div>
 <div class="wrap">
  <section><div class="grid g2" style="margin-top:0;grid-template-columns:1.2fr .8fr;align-items:start">
-  <form class="form demo-form reveal"><h3>Send an enquiry</h3>
+  <form class="form demo-form reveal" data-api="quote"><h3>Send an enquiry</h3>
    <div class="row"><label>Full name<input name="name" required></label><label>Company<input name="company"></label></div>
    <div class="row"><label>Email<input type="email" name="email" required></label><label>Phone / WhatsApp<input name="phone" required></label></div>
    <label>Division<select name="division"><option>Logistics</option><option>Metals</option><option>Coffee</option><option>Commodities</option><option>Diamonds</option></select></label>
@@ -41,8 +42,8 @@
    <div class="it reveal"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3z"/><path d="M3 6l9 7 9-7"/></svg><div><b>Email</b><span>sales@yourdomain.com</span></div></div>
    <div class="it reveal" style="--d:.08s"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg><div><b>Phone / WhatsApp</b><span>+00 000 0000000</span></div></div>
    <div class="it reveal" style="--d:.16s"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><div><b>Head office</b><span>Street, City, Country</span></div></div>
-   <form class="form demo-form reveal" style="padding:28px;--d:.24s"><h3 style="font-size:19px">Track a shipment</h3>
-    <label>Booking or container number<input name="track" required placeholder="e.g. TIGU1234567"></label>
+   <form class="form demo-form reveal" data-api="track" style="padding:28px;--d:.24s"><h3 style="font-size:19px">Track a shipment</h3>
+    <label>Booking or container number<input name="track" required placeholder="e.g. TIG26000123"></label>
     <button class="btn sm" type="submit" style="margin-top:18px">Track <svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><div class="ok">(Demo) Tracking will connect to the live system.</div></form>
   </div></div></section>
 </div></main>
