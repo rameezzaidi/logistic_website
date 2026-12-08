@@ -1,0 +1,3 @@
+app/config.local.php
+app/storage/uploads/*
+!app/storage/uploads/.gitkeep

@@ -232,13 +232,38 @@
   });
   window.addEventListener('pageshow', function () { document.body.classList.remove('leaving'); });
 
-  /* ---------- demo forms ---------- */
+  /* ---------- forms: save to the portal backend (PHP) when available ---------- */
+  function sendLead(payload, cb) {
+    fetch('api/quote.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
+      .then(function (r) { return r.json(); })
+      .then(function (d) { cb(d && d.ok ? d : null, d); })
+      .catch(function () { cb(null, null); });
+  }
+  window.TIG_sendLead = sendLead;
   document.querySelectorAll('form.demo-form').forEach(function (f) {
     f.addEventListener('submit', function (e) {
       e.preventDefault();
-      var ok = f.querySelector('.ok');
+      var ok = f.querySelector('.ok'), data = Object.fromEntries(new FormData(f));
+      if (f.dataset.api === 'track') {
+        location.href = 'portal/track.php?no=' + encodeURIComponent(data.track || '');
+        return;
+      }
+      if (f.dataset.api === 'quote') {
+        var msg = [data.message || '', data.company ? 'Company: ' + data.company : ''].filter(Boolean).join('\n');
+        var body = { name: data.name, email: data.email || '', phone: data.phone || '', division: data.division || '', origin: data.origin || '', destination: data.destination || '', cargo: data.cargo || '', message: msg, source: 'website' };
+        sendLead(body, function (d, raw) {
+          if (ok) {
+            if (d) ok.textContent = 'Thank you! Your request ' + d.ref + ' was received. We will contact you shortly.';
+            else if (raw && raw.error) ok.textContent = 'Please check your details: ' + raw.error;
+            else ok.textContent = 'Thank you! (Demo mode: start the PHP server to save requests.)';
+            ok.style.display = 'block';
+          }
+          if (d) f.reset(); else console.log('FORM (not saved):', body);
+        });
+        return;
+      }
       if (ok) ok.style.display = 'block';
-      console.log('FORM SUBMITTED (demo):', Object.fromEntries(new FormData(f)));
+      console.log('FORM SUBMITTED (demo):', data);
       f.reset();
     });
   });
@@ -319,7 +344,8 @@
     else if (state.step === 'q_phone') { state.lead.phone = t; state.step = 'q_need'; botSay('Great. Briefly, what do you need? (route, cargo, commodity)'); }
     else if (state.step === 'q_need') {
       state.lead.need = t; state.step = null;
-      console.log('LEAD CAPTURED (demo):', state.lead);
+      console.log('LEAD CAPTURED:', state.lead);
+      sendLead({ name: state.lead.name, phone: state.lead.phone, need: state.lead.need, source: 'chatbot' }, function () {});
       botSay('Thank you ' + state.lead.name + '! Your enquiry is recorded and our team will contact you on ' + state.lead.phone + ' shortly.', ['Back to menu']);
       state.lead = {};
     }
