@@ -342,3 +342,38 @@
     });
   });
 })();
+
+/* ---------- v4: manifesto storytelling ---------- */
+(function(){
+  var st=document.getElementById('mstage'); if(!st) return;
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var tenets=[].slice.call(document.querySelectorAll('.tenet'));
+  var cur=document.getElementById('mcur'),bar=document.getElementById('mbar');
+  var HOT={'source.':1,'sustainable':1,'wealth':1,'wisdom.':1,'one':1};
+  tenets.forEach(function(t){
+    var h=t.querySelector('.scrub'); var words=h.textContent.trim().split(/\s+/); h.textContent='';
+    words.forEach(function(w){var s=document.createElement('span');s.className='sw'+(HOT[w.toLowerCase()]?' hot':'');s.textContent=w;h.appendChild(s);});
+    t._w=h.querySelectorAll('.sw');
+  });
+  var tk=false;
+  function upd(){
+    var vh=window.innerHeight,best=0,bd=1e9;
+    tenets.forEach(function(t,i){
+      var r=t.getBoundingClientRect(),mid=r.top+r.height/2,d=Math.abs(mid-vh*0.5);
+      if(d<bd){bd=d;best=i;}
+      var p=(vh*0.82-r.top)/(vh*0.5); p=Math.max(0,Math.min(1,p));
+      var n=t._w.length;
+      for(var k=0;k<n;k++){t._w[k].classList.toggle('on',reduce||p*(n+0.5)>k+0.4);}
+    });
+    tenets.forEach(function(t,i){t.classList.toggle('on',i<=best&&tenets[i].getBoundingClientRect().top<vh*0.7);});
+    st.dataset.s=best; cur.textContent='0'+(best+1); bar.style.width=((best+1)/tenets.length*100)+'%';
+    document.querySelectorAll('[data-slide]').forEach(function(el){
+      var r=el.parentNode.getBoundingClientRect(),pr=(vh-r.top)/(vh+r.height);
+      var dir=parseFloat(el.getAttribute('data-slide'));
+      el.style.transform='translate3d('+(dir*(pr*55-25))+'%,0,0)';
+    });
+    tk=false;
+  }
+  window.addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(upd);}},{passive:true});
+  window.addEventListener('resize',upd); upd();
+})();
