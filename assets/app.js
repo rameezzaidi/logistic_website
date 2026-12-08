@@ -455,3 +455,6 @@
   frame();
   show(0);
 })();
+
+/* ---------- v6: hex ticker ---------- */
+(function(){var e=document.getElementById('btk');if(!e)return;setInterval(function(){var s='0x';for(var i=0;i<8;i++)s+='0123456789ABCDEF'.charAt(Math.floor(Math.random()*16));e.textContent=s;},900);})();
