@@ -1,0 +1,23 @@
+{% extends "site/base.html" %}
+{% from "site/macros.html" import arrow, phead %}
+{% block head %}<script type="application/ld+json">{{ product_jsonld | safe }}</script>{% endblock %}
+{% block main %}
+<div class="phead"><div class="wrap">
+  <div class="crumb"><a href="/">Home</a> / <a href="/commodities">Commodities</a> / {{ p.category }}</div>
+  <div class="eyebrow">{{ p.category }}</div>
+  <h1>{{ p.name }}</h1>{% if p.summary %}<p class="sub">{{ p.summary }}</p>{% endif %}</div></div>
+<div class="wrap"><section><div class="split">
+  <div class="sp-text">
+    {% if p.description %}<div class="sub">{{ p.description|paras }}</div>{% endif %}
+    <dl class="specs reveal">
+      <dt>Category</dt><dd>{{ p.category }}</dd>
+      {% if p.origin %}<dt>Origin</dt><dd>{{ p.origin }}</dd>{% endif %}
+      {% for s in specs %}<dt>{{ s.label }}</dt><dd>{{ s.value }}</dd>{% endfor %}
+      {% if p.packaging %}<dt>Packaging</dt><dd>{{ p.packaging }}</dd>{% endif %}
+    </dl>
+    <div class="btns" style="margin-top:30px"><a class="btn" href="/contact?type=quotation&amp;product={{ p.name|urlencode }}">Request a quotation {{ arrow() }}</a><a class="btn ghost" data-chat="" href="#">Ask TIG Assistant</a></div>
+    <p class="muted-s" style="margin-top:18px">Price, quantity and availability are confirmed in a written quotation.</p>
+  </div>
+  {% if p.image_url %}<div class="visual reveal"><img src="{{ p.image_url }}" alt="{{ p.name }}" loading="lazy" style="width:100%;border-radius:var(--r)"></div>{% endif %}
+</div></section></div>
+{% endblock %}

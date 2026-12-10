@@ -1,0 +1,160 @@
+{% extends "site/base.html" %}
+{% block main %}
+<section class="dslider" id="dslider" aria-roledescription="carousel" data-s="0">
+<canvas class="ds-net" id="dsnet"></canvas><div class="ds-grid"></div>
+<div class="wrap ds-in">
+  <div class="ds-copy"><article class="ds-slide on" data-i="0"><p class="ds-tag">SYS/01 &mdash; THE SOURCE</p><h2 class="ds-title"><span class="s">If you want to get to the &ldquo;TIG&rdquo;, </span><span class="s">we are the </span><span class="s hot">source.</span></h2><p class="ds-text">Strength, opportunity and success begin at one central source.</p><div class="btns"><a class="btn" href="/divisions">Explore Divisions <svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn ghost" data-chat="" href="#">Ask TIG Assistant</a></div></article>
+<article class="ds-slide" data-i="1"><p class="ds-tag">SYS/02 &mdash; THE CITADEL</p><h2 class="ds-title"><span class="s">The Citadel of </span><span class="s hot">sustainable wealth </span><span class="s hot">and wisdom.</span></h2><p class="ds-text">Stability, long-term value, knowledge and leadership built to last.</p><div class="btns"><a class="btn" href="/divisions">Explore Divisions <svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn ghost" data-chat="" href="#">Ask TIG Assistant</a></div></article>
+<article class="ds-slide" data-i="2"><p class="ds-tag">SYS/03 &mdash; ONE GROUP</p><h2 class="ds-title"><span class="s">A group of private companies, </span><span class="s hot">one source.</span></h2><p class="ds-text">Five divisions united under one strong, trusted identity.</p><div class="btns"><a class="btn" href="/divisions">Explore Divisions <svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn ghost" data-chat="" href="#">Ask TIG Assistant</a></div></article>
+<article class="ds-slide" data-i="3"><p class="ds-tag">SYS/04 &mdash; DIVISIONS</p><h2 class="ds-title"><span class="s">Metals. Coffee. Commodities. </span><span class="s hot">Diamonds.</span></h2><p class="ds-text">Sourcing with documented provenance, compliance and care.</p><div class="btns"><a class="btn" href="/divisions">Explore Divisions <svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn ghost" data-chat="" href="#">Ask TIG Assistant</a></div></article>
+<article class="ds-slide" data-i="4"><p class="ds-tag">SYS/05 &mdash; LOGISTICS</p><h2 class="ds-title"><span class="s">Logistics and customs, </span><span class="s hot">source to door.</span></h2><p class="ds-text">Freight, cold chain, clearance and live visibility in one platform.</p><div class="btns"><a class="btn" href="/logistics">Our Logistics <svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn ghost" href="/contact">Get a Quote</a></div></article>
+
+    <div class="ds-ctrl"><button class="ds-ar" id="dsprev" aria-label="Previous">&larr;</button><div class="ds-segs" id="dssegs"><i></i><i></i><i></i><i></i><i></i></div><button class="ds-ar" id="dsnext" aria-label="Next">&rarr;</button><span class="ds-num"><b id="dsn">01</b>/05</span></div>
+  </div>
+  <div class="ds-stage">
+    <span class="br tl"></span><span class="br tr"></span><span class="br bl"></span><span class="br brr"></span>
+    <div class="hud top"><span>TIG // SYS.ONLINE</span><span id="dsclock">00:00:00 UTC</span></div>
+    <svg class="ds-orb" viewBox="0 0 500 500" aria-hidden="true"><circle class="t1" cx="250" cy="250" r="236"/><circle class="t2" cx="250" cy="250" r="208"/><circle class="a1" cx="250" cy="250" r="180"/><circle class="a2" cx="250" cy="250" r="150"/></svg>
+    <div class="ds-logo"><img class="gh g1" src="/assets/logo-512.png" alt=""><img class="gh g2" src="/assets/logo-512.png" alt=""><img class="lg" src="/assets/logo-512.png" alt="TIG Group logo"><i class="scan"></i></div>
+    <div class="ds-tags"><span data-k="0">SOURCE <b>&#9656; ACTIVE</b></span><span data-k="1">CITADEL <b>&#9656; STABLE</b></span><span data-k="2">GROUP <b>&#9656; 05 UNITS</b></span></div>
+    <div class="hud bot"><span id="dsco">LAT 00.0000 &middot; LON 00.0000</span><span id="dsnode">NODES 05/05</span></div>
+  </div>
+</div></section>
+<div class="wrap">
+  <!-- Aurum hero -->
+  <div class="hero hero-a">
+    <div class="art"><svg width="1100" height="900" viewBox="0 0 1100 900" fill="none" stroke="var(--acc)" stroke-width="1"><circle cx="550" cy="450" r="140" opacity=".5"/><circle cx="550" cy="450" r="230" opacity=".35"/><circle cx="550" cy="450" r="330" opacity=".25"/><circle cx="550" cy="450" r="440" opacity=".15"/><path d="M110 450H990M550 10V890" opacity=".15"/><path d="M240 140L860 760M860 140L240 760" opacity=".1"/><circle cx="550" cy="120" r="5" fill="var(--acc)"/><circle cx="880" cy="450" r="4" fill="var(--acc)"/><circle cx="320" cy="680" r="4" fill="var(--acc)"/></svg></div>
+    <div class="in"><div class="eyebrow">TIG Group Limited</div><div class="rule"></div>
+      <h1>The source of <em>sustainable</em> wealth and wisdom</h1>
+      <p class="lead">Metals, commodities and integrated logistics, connected through one trusted global group.</p>
+      <div class="btns"><a class="btn" href="/divisions">Explore Divisions <svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn ghost" data-chat="" href="#">Talk to our Assistant</a></div>
+      <div class="herometa"><div><b>5 Divisions</b>One group</div><div><b>Global</b>Trade lanes</div><div><b>24/7</b>Visibility</div><div><b>Compliance</b>First</div></div></div>
+  </div>
+
+  <!-- Meridian hero -->
+  <div class="hero hero-m">
+    <div class="art"><svg width="800" height="800" viewBox="0 0 800 800" fill="none" stroke="var(--acc2)" stroke-width="1"><circle cx="400" cy="400" r="300" opacity=".3"/><ellipse cx="400" cy="400" rx="300" ry="110" opacity=".3"/><ellipse cx="400" cy="400" rx="110" ry="300" opacity=".3"/><ellipse cx="400" cy="400" rx="210" ry="300" opacity=".2"/></svg></div>
+    <div class="in"><div class="eyebrow">Integrated Logistics and Trade</div>
+      <h1>Move every shipment <em>with confidence</em></h1>
+      <p class="lead">From raw commodities to customs clearance and last-mile delivery, TIG connects your supply chain end to end.</p>
+      <div class="btns"><a class="btn" href="/contact">Get a Quote <svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn ghost" href="/contact#track">Track a Shipment</a></div></div>
+    <div class="qwrap"><span class="float f1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Live tracking</span><span class="float f2"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Customs cleared</span>
+    <form class="form js-quick" action="/contact" method="get"><h3>Instant quote request</h3><div style="color:var(--muted);font-size:14px;margin-top:4px">Tell us the lane, then add your details on the next step.</div>
+      <input type="hidden" name="type" value="quotation">
+      <label>Origin<input name="origin" required placeholder="Karachi, PK" maxlength="120"></label>
+      <label>Destination<input name="destination" required placeholder="Rotterdam, NL" maxlength="120"></label>
+      <label>Cargo type<select name="cargo"><option>Container, 20 ft</option><option>Container, 40 ft</option><option>Air freight</option><option>Bulk commodity</option><option>Parcel</option></select></label>
+      <button class="btn" type="submit">Continue <svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form></div>
+  </div>
+
+  <!-- Terra hero -->
+  <div class="hero hero-t">
+    <div class="blob"></div>
+    <div class="art"><svg width="820" height="760" viewBox="0 0 820 760" fill="none" stroke="var(--acc)" stroke-width="1.2"><path d="M80 400C200 260 340 300 420 220S640 120 760 200" opacity=".5"/><path d="M60 460C190 330 330 370 420 290S650 200 790 280" opacity=".4"/><path d="M40 520C180 400 320 440 420 360S660 280 810 360" opacity=".3"/><path d="M20 580C170 470 310 510 420 430S670 360 830 440" opacity=".22"/><path d="M0 640C160 540 300 580 420 500S680 440 840 520" opacity=".15"/><circle cx="560" cy="200" r="70" stroke="var(--acc2)" opacity=".6"/><circle cx="560" cy="200" r="110" stroke="var(--acc2)" opacity=".3"/></svg></div>
+    <div class="in"><div class="eyebrow">Rooted in Africa, connected to the world</div>
+      <h1>From the <em>source</em> to your shelf</h1>
+      <p class="lead">TIG sources, moves and protects raw materials across continents with care for people and place.</p>
+      <div class="btns"><a class="btn" href="/divisions">Our Divisions <svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn ghost" data-chat="" href="#">Ask TIG Assistant</a></div>
+      <div class="chiprow"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19 L9 7 L13 14 L16 10 L21 19 Z"/></svg>Metals</span><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h11v6a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 9h2a2 2 0 0 1 0 5h-2"/></svg>Coffee</span><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 L18 12 H6 Z"/><path d="M12 9 L19 19 H5 Z"/><path d="M12 19v3"/></svg>Timber</span><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12l3 5-9 11L3 9z"/><path d="M3 9h18M9 4l-2 5 5 11 5-11-2-5"/></svg>Diamonds</span><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h11v10H2zM13 9h4l4 4v3h-8z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>Logistics</span></div></div>
+  </div>
+
+  <!-- Nova hero -->
+  <div class="hero hero-n">
+    <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+    <div class="art"><svg width="1000" height="1000" viewBox="0 0 1000 1000" fill="none" stroke="var(--acc)" stroke-width="1"><circle cx="500" cy="500" r="260" opacity=".35"/><circle cx="500" cy="500" r="380" opacity=".22"/><circle cx="500" cy="500" r="480" opacity=".12"/><circle cx="500" cy="240" r="6" fill="var(--acc2)" stroke="none"/><circle cx="880" cy="500" r="5" fill="var(--acc)" stroke="none"/><circle cx="300" cy="840" r="5" fill="var(--acc2)" stroke="none"/><circle cx="130" cy="420" r="4" fill="var(--acc)" stroke="none"/></svg></div>
+    <div class="in"><div class="pilltag"><span class="dot"></span>Serving 30+ global trade lanes</div>
+      <h1>Trade without <em>limits</em>, powered by one platform</h1>
+      <p class="lead">Metals, commodities and logistics on one intelligent platform, from first enquiry to final delivery.</p>
+      <div class="btns"><a class="btn" href="/contact">Start a Shipment <svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn ghost" data-chat="" href="#">Ask TIG Assistant</a></div>
+      <div class="glassrow"><div><b>5</b>Business divisions</div><div><b>24/7</b>Live visibility</div><div><b>30+</b>Trade lanes</div><div><b>1</b>Connected platform</div></div></div>
+  </div>
+
+  <!-- Atlas hero -->
+  <div class="hero hero-x">
+    <div class="in"><div class="g2x"><div>
+      <div class="eyebrow">TIG Group Limited</div>
+      <h1><span class="ln out">Source.</span><span class="ln">Move.</span><span class="ln acc">Deliver.</span></h1>
+      <p class="lead">Metals, commodities and integrated logistics, connected through one trusted global group.</p>
+      <div class="btns" style="margin-top:34px"><a class="btn" href="/divisions">Explore Divisions <svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn ghost" data-chat="" href="#">Talk to our Assistant</a></div></div>
+      <div class="badge"><svg class="ring" viewBox="0 0 200 200"><defs><path id="circ" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><text><textPath href="#circ">TIG Group &middot; Metals &middot; Coffee &middot; Timber &middot; Logistics &middot;</textPath></text></svg><a href="/divisions" aria-label="Divisions"><svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></div>
+  </div>
+</div>
+
+<div class="marquee mq-full"><div class="track"><span>Copper</span><span>Coltan</span><span>Gold</span><span>Silver</span><span>Green Coffee</span><span>Cashew</span><span>Timber</span><span>Lumber</span><span>Diamonds</span><span>Cold Chain</span><span>Air Freight</span><span>Customs</span><span>Copper</span><span>Coltan</span><span>Gold</span><span>Silver</span><span>Green Coffee</span><span>Cashew</span><span>Timber</span><span>Lumber</span><span>Diamonds</span><span>Cold Chain</span><span>Air Freight</span><span>Customs</span></div></div>
+
+<section class="mani" id="manifesto"><div class="wrap mani-in">
+  <div class="mani-stage" id="mstage" data-s="0">
+    <div class="beam"></div>
+    <svg class="orb" viewBox="0 0 500 500" aria-hidden="true">
+      <circle class="r1" cx="250" cy="250" r="230"/><circle class="r2" cx="250" cy="250" r="190"/><circle class="r3" cx="250" cy="250" r="150"/>
+      <g class="nodes"><circle cx="250.0" cy="20.0" r="7"/><circle cx="468.7" cy="178.9" r="7"/><circle cx="385.2" cy="436.1" r="7"/><circle cx="114.8" cy="436.1" r="7"/><circle cx="31.3" cy="178.9" r="7"/></g>
+    </svg>
+    <img class="mlogo" src="/assets/logo-512.png" alt="">
+    <div class="mcount"><b id="mcur">01</b><span>/ 03</span></div>
+    <div class="mbar"><i id="mbar"></i></div>
+  </div>
+  <div class="mani-list">
+    <article class="tenet" data-i="0"><span class="tn">01</span>
+      <p class="tpre">If you want to get to the &ldquo;TIG&rdquo;,</p>
+      <h2 class="scrub">We are the source.</h2>
+      <p class="sub">The central source of strength, opportunity and success &mdash; where every trade begins.</p></article>
+    <article class="tenet" data-i="1"><span class="tn">02</span>
+      <p class="tpre">TIG &mdash; the Citadel of</p>
+      <h2 class="scrub">Sustainable wealth and wisdom.</h2>
+      <p class="sub">Stability, long-term value, knowledge and leadership, built to stand for generations.</p></article>
+    <article class="tenet" data-i="2"><span class="tn">03</span>
+      <p class="tpre">TIG is a group of private companies</p>
+      <h2 class="scrub">and one source.</h2>
+      <div class="chips5"><span>Metals</span><span>Coffee</span><span>Commodities</span><span>Diamonds</span><span>Logistics</span></div></article>
+  </div>
+</div></section>
+<div class="bigtype" aria-hidden="true">
+  <div class="bt-rail"><span>// TIG.CORE</span><i></i><span>STATUS: <b>SOURCE ONLINE</b></span><i></i><span>05 DIVISIONS &middot; 01 SOURCE</span></div>
+  <div class="bt-run"><span>We are the source</span></div>
+  <div class="bt-rail bt-rail2"><span>&gt;_ SUSTAINABLE WEALTH &middot; WISDOM</span><i></i><span id="btk">0x54494700</span></div>
+</div>
+
+<div class="wrap">
+  <section style="padding-bottom:30px"><div class="stats"><div class="stat reveal"><b data-count="5" data-suffix="">5</b><span>Business divisions</span></div><div class="stat reveal" style="--d:.09s"><b>24<em>/7</em></b><span>Shipment visibility</span></div><div class="stat reveal"><b data-count="30" data-suffix="+">30<em>+</em></b><span>Trade lanes served</span></div><div class="stat reveal"><b data-count="1" data-suffix="">1</b><span>Platform for everything</span></div></div></section>
+
+  <section><div class="eyebrow reveal">Our Divisions</div><h2 class="stitle reveal">One group, many sources of strength</h2>
+    <p class="sub reveal">Each division works independently with its own specialists, backed by shared compliance and logistics.</p>
+    <div class="grid g3"><a class="card reveal" href="/divisions#metals" style="--d:0.00s"><span class="num">01</span><div class="band"></div><div class="cin"><span class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19 L9 7 L13 14 L16 10 L21 19 Z"/></svg></span><h3>TIG Metals</h3><p>Copper, coltan and precious-metals sourcing with documented provenance and responsible supply.</p><span class="more">Learn more <i>&rarr;</i></span></div></a><a class="card reveal" href="/divisions#coffee" style="--d:0.09s"><span class="num">02</span><div class="band"></div><div class="cin"><span class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h11v6a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 9h2a2 2 0 0 1 0 5h-2"/></svg></span><h3>TIG Coffee</h3><p>Green coffee and cashew trading from East African growers to global roasters.</p><span class="more">Learn more <i>&rarr;</i></span></div></a><a class="card reveal" href="/divisions#commodities" style="--d:0.18s"><span class="num">03</span><div class="band"></div><div class="cin"><span class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 L18 12 H6 Z"/><path d="M12 9 L19 19 H5 Z"/><path d="M12 19v3"/></svg></span><h3>TIG Commodities</h3><p>Timber, lumber and milled wood products, from forest to finished furniture.</p><span class="more">Learn more <i>&rarr;</i></span></div></a><a class="card reveal" href="/divisions#diamonds" style="--d:0.27s"><span class="num">04</span><div class="band"></div><div class="cin"><span class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12l3 5-9 11L3 9z"/><path d="M3 9h18M9 4l-2 5 5 11 5-11-2-5"/></svg></span><h3>TIG Diamonds</h3><p>Rough and polished stones, ethically sourced and certified end to end.</p><span class="more">Learn more <i>&rarr;</i></span></div></a><a class="card reveal" href="/logistics" style="--d:0.00s"><span class="num">05</span><div class="band"></div><div class="cin"><span class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h11v10H2zM13 9h4l4 4v3h-8z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></span><h3>TIG Logistics</h3><p>Ocean, air, inland, warehousing and customs, managed on one platform.</p><span class="more">Learn more <i>&rarr;</i></span></div></a><a class="card reveal" href="/about" style="--d:0.09s"><span class="num">06</span><div class="band"></div><div class="cin"><span class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><h3>Compliance and Trade</h3><p>Dedicated compliance teams for licences, due diligence and documentation.</p><span class="more">Learn more <i>&rarr;</i></span></div></a></div></section>
+
+  <section style="padding-top:30px"><div class="split"><div class="sp-text"><div class="eyebrow reveal">Why TIG</div>
+    <h2 class="stitle reveal">A partner that treats your cargo like its own</h2>
+    <p class="sub reveal">Trade is built on trust. We combine on-the-ground sourcing experience with digital tools, so you always know where your goods are and what comes next.</p>
+    <div style="margin-top:30px" class="reveal"><a class="btn ghost" href="/about">About TIG <svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>
+    <div class="features"><div class="feat reveal" style="--d:0.00s"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><div><h4>Full visibility</h4><p>Track bookings, customs status and delivery from one place.</p></div></div><div class="feat reveal" style="--d:0.08s"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><div><h4>Compliance first</h4><p>Origin, licences and documents checked before cargo moves.</p></div></div><div class="feat reveal" style="--d:0.16s"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span><div><h4>One partner</h4><p>Sourcing, transport, storage and clearance under one roof.</p></div></div><div class="feat reveal" style="--d:0.24s"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><div><h4>Fast response</h4><p>A dedicated team that answers quickly, every working day.</p></div></div></div></div></section>
+
+  <section style="padding-top:30px"><div class="eyebrow reveal">TIG Logistics</div><h2 class="stitle reveal">Transport, store, clear and protect</h2>
+    <p class="sub reveal">Everything between origin and destination, coordinated by one team and one digital platform.</p>
+    <div class="grid g4"><div class="card reveal" style="--d:0.00s"><span class="num">01</span><div class="band"></div><div class="cin"><span class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg></span><h3>Contract Logistics</h3><p>Scalable warehousing and distribution.</p></div></div><div class="card reveal" style="--d:0.09s"><span class="num">02</span><div class="band"></div><div class="cin"><span class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M3.5 7l17 10M20.5 7l-17 10"/></svg></span><h3>Cold Chain</h3><p>Temperature controlled storage and transport.</p></div></div><div class="card reveal" style="--d:0.18s"><span class="num">03</span><div class="band"></div><div class="cin"><span class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h9l5 5v15H6z"/><path d="M15 2v5h5M9 13h8M9 17h8"/></svg></span><h3>Customs Services</h3><p>Import, export and in-transit declarations.</p></div></div><div class="card reveal" style="--d:0.27s"><span class="num">04</span><div class="band"></div><div class="cin"><span class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 14l20-8-6 14-4-5-5 2z"/></svg></span><h3>Air Freight</h3><p>Fast, flexible and reliable air capacity.</p></div></div></div>
+    <div style="margin-top:36px" class="reveal"><a class="btn ghost" href="/logistics">All logistics services <svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></section>
+
+  <section style="padding-top:30px"><div class="eyebrow reveal">How it works</div><h2 class="stitle reveal">Simple from first message to delivery</h2>
+    <div class="steps"><div class="step reveal"><b>01</b><h3>Tell us your need</h3><p>Share cargo, route and timing.</p></div>
+    <div class="step reveal" style="--d:.1s"><b>02</b><h3>Get a tailored quote</h3><p>Clear pricing from our team.</p></div>
+    <div class="step reveal" style="--d:.2s"><b>03</b><h3>We move it</h3><p>Pickup, clearance and transit managed.</p></div>
+    <div class="step reveal" style="--d:.3s"><b>04</b><h3>Track to delivery</h3><p>Live updates until it arrives.</p></div></div></section>
+
+  {% if settings.ENV != 'production' %}<section style="padding-top:30px"><div class="qband reveal"><!-- SAMPLE testimonial: replace with a real client quote -->
+    <blockquote>TIG handled three borders, customs and cold storage without a single hold-up. One team, one point of contact.</blockquote>
+    <cite><b>Client Name</b>Operations Director, Sample Company</cite></div></section>{% endif %}
+
+  <section style="padding-top:30px"><div class="split"><div><div class="eyebrow reveal">AI Assistant</div>
+    <h2 class="stitle reveal">Answers in seconds, a human when you need one</h2>
+    <p class="sub reveal">TIG Assistant answers questions about services, customs documents and divisions, captures your enquiry and hands over to our sales team on WhatsApp or email.</p>
+    <div class="tags reveal"><span class="tag">Instant answers</span><span class="tag">Lead capture</span><span class="tag">WhatsApp handoff</span><span class="tag">English and Urdu</span></div>
+    <div style="margin-top:32px" class="reveal"><a class="btn" data-chat="" href="#">Try the chatbot now <svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>
+    <div class="mini reveal"><div class="hd"><div class="av"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg></div><div><b>TIG Assistant</b><small>Online now</small></div></div>
+     <div class="bd"><div class="m bot">Hello! I'm TIG Assistant. How can I help you today?</div>
+     <div class="ch"><span>Get a freight quote</span><span>Customs documents</span><span>Track shipment</span></div>
+     <div class="m me">What documents do I need for export clearance?</div>
+     <div class="m bot">Usually a commercial invoice, packing list, export declaration and any required licences. Want me to connect you with our customs team?</div></div></div></div></section>
+</div>
+<section style="padding-top:20px"><div class="wrap"><div class="cta reveal">
+  <div><div class="eyebrow">Ready when you are</div><h2>Let's build your supply chain together</h2></div>
+  <div style="display:flex;gap:14px;flex-wrap:wrap"><a class="btn" href="/contact">Contact Sales <svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn ghost" data-chat="Talk to sales" href="#">Chat with Assistant</a></div>
+</div></div></section>
+{% endblock %}

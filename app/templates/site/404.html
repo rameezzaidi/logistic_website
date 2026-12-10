@@ -1,0 +1,8 @@
+{% extends "site/base.html" %}
+{% from "site/macros.html" import arrow %}
+{% block main %}
+<div class="phead"><div class="wrap">
+  <div class="eyebrow">Error 404</div>
+  <h1>Page not found</h1><p class="sub">The address may be mistyped or the page may have moved.</p>
+  <div class="btns" style="margin-top:30px;justify-content:center"><a class="btn" href="/">Go to the home page {{ arrow() }}</a><a class="btn ghost" href="/contact">Contact TIG Group</a></div></div></div>
+{% endblock %}

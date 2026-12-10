@@ -1,0 +1,17 @@
+{% extends "site/base.html" %}
+{% from "site/macros.html" import arrow, blk, phead %}
+{% block main %}
+{{ phead('Compliance', 'Licences & compliance', 'Licences, due diligence and data protection', 'How TIG Group documents what it trades and protects the information you share.') }}
+<div class="wrap">
+  <section><div class="split">
+    <div class="sp-text"><div class="eyebrow reveal">Registrations</div><h2 class="stitle reveal">Licences and registrations</h2></div>
+    <div class="reveal">
+      {% set lic = b.get('compliance.licences') %}
+      {% if lic and lic.body and (lic.approved or settings.ENV != 'production') %}<div class="sub">{{ lic.body|paras }}</div>
+      {% else %}<div class="form"><h3>Being verified</h3><p style="color:var(--muted);margin-top:8px">Licences and registrations are published here only after each one is confirmed. For due-diligence documents, contact the team.</p><a class="btn" style="margin-top:20px" href="/contact">Contact TIG Group {{ arrow() }}</a></div>{% endif %}
+    </div></div></section>
+  <section style="padding-top:20px"><div class="split">
+    <div class="sp-text"><div class="eyebrow reveal">Privacy</div><h2 class="stitle reveal">How we protect your data</h2></div>
+    <div class="sub reveal">{{ blk(b, 'compliance.privacy') }}</div></div></section>
+</div>
+{% endblock %}

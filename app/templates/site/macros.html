@@ -1,0 +1,18 @@
+{% macro arrow() -%}
+<svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+{%- endmacro %}
+
+{# Editable content blocks (Staff > Page content). In production only approved blocks render. #}
+{% macro blk(b, key, tag=None) -%}
+{%- set x = b.get(key) -%}
+{%- if x and x.body and (x.approved or settings.ENV != 'production') -%}
+{%- if tag -%}<{{ tag }}>{{ x.body }}</{{ tag }}>{%- else -%}{{ x.body|paras }}{%- endif -%}
+{%- endif -%}
+{%- endmacro %}
+
+{% macro phead(crumb, eyebrow, title, sub) -%}
+<div class="phead"><div class="wrap">
+  <div class="crumb"><a href="/">Home</a> / {{ crumb }}</div>
+  <div class="eyebrow">{{ eyebrow }}</div>
+  <h1>{{ title }}</h1>{% if sub %}<p class="sub">{{ sub }}</p>{% endif %}</div></div>
+{%- endmacro %}
