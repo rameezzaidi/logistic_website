@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "index.py",
+      "use": "@vercel/python",
+      "config": { "maxLambdaSize": "250mb", "includeFiles": ["app/**"] }
+    }
+  ],
+  "routes": [{ "src": "/(.*)", "dest": "index.py" }]
+}

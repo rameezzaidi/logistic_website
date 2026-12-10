@@ -1,0 +1,24 @@
+# Old PHP/static site (kept in the repo, not part of the Vercel deployment)
+/index.html
+/about.html
+/contact.html
+/customs.html
+/divisions.html
+/logistics.html
+/assets
+/admin
+/portal
+/api
+/README-PORTAL.md
+app/*.php
+app/schema.sql
+app/seed_admin.sql
+app/storage
+# not needed at runtime
+/data
+/tests
+/docs
+/deploy
+/scripts
+/Dockerfile
+/docker-compose.yml

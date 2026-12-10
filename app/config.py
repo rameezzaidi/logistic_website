@@ -31,6 +31,11 @@ class Settings:
     SITE_URL = os.getenv("SITE_URL", "http://localhost:8000").rstrip("/")
     SECRET_KEY = os.getenv("SECRET_KEY") or secrets.token_urlsafe(48)
     DATABASE_URL = os.getenv("DATABASE_URL", f"sqlite:///{BASE_DIR / 'data' / 'tig.db'}")
+    # Neon / Heroku style URLs ("postgres://", "postgresql://") -> SQLAlchemy + psycopg 3 driver
+    for _p in ("postgres://", "postgresql://"):
+        if DATABASE_URL.startswith(_p):
+            DATABASE_URL = "postgresql+psycopg://" + DATABASE_URL[len(_p):]
+            break
     UPLOAD_DIR = Path(os.getenv("UPLOAD_DIR", str(BASE_DIR / "data" / "uploads")))
     BACKUP_DIR = Path(os.getenv("BACKUP_DIR", str(BASE_DIR / "data" / "backups")))
     BACKUP_RETENTION_DAYS = int(os.getenv("BACKUP_RETENTION_DAYS", "30"))
@@ -83,6 +88,9 @@ class Settings:
 
 
 settings = Settings()
-settings.UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
-settings.BACKUP_DIR.mkdir(parents=True, exist_ok=True)
-(BASE_DIR / "data").mkdir(exist_ok=True)
+# On read-only hosts (e.g. Vercel) only /tmp is writable; point UPLOAD_DIR / BACKUP_DIR there.
+for _d in (settings.UPLOAD_DIR, settings.BACKUP_DIR, BASE_DIR / "data"):
+    try:
+        _d.mkdir(parents=True, exist_ok=True)
+    except OSError:
+        pass
