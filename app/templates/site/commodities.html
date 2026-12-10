@@ -1,0 +1,28 @@
+{% extends "site/base.html" %}
+{% from "site/macros.html" import arrow, blk, phead %}
+{% block main %}
+{{ phead('Commodities', 'Catalogue', 'Commodities we trade', 'Products traded by TIG Group divisions, with origin, specifications and packaging. Request a quotation for any item.') }}
+<div class="wrap"><section>
+  {% if categories|length > 1 %}
+  <nav class="tags reveal" aria-label="Filter by category" style="margin-bottom:34px">
+    <a class="tag{% if not active %} on{% endif %}" href="/commodities">All</a>
+    {% for c in categories %}<a class="tag{% if active == c %} on{% endif %}" href="/commodities?category={{ c|urlencode }}">{{ c }}</a>{% endfor %}
+  </nav>
+  {% endif %}
+  {% if products %}
+  <div class="grid g3">
+    {% for p in products %}
+    <a class="card reveal" href="/commodities/{{ p.slug }}" style="--d:{{ '%.2f'|format((loop.index0 % 3) * 0.09) }}s"><span class="num">{{ '%02d'|format(loop.index) }}</span><div class="band"></div><div class="cin">
+      <p class="eyebrow" style="margin-bottom:10px">{{ p.category }}</p><h3>{{ p.name }}</h3>
+      <p>{{ p.summary or '' }}</p>
+      {% if p.origin %}<p class="muted-s">Origin: {{ p.origin }}</p>{% endif %}
+      <span class="more">View specifications <i>&rarr;</i></span></div></a>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="form reveal" style="max-width:640px"><h3>The catalogue is being prepared</h3><p style="color:var(--muted);margin-top:8px">Products appear here once TIG Group approves them. You can already ask about any commodity.</p>
+    <a class="btn" style="margin-top:20px" href="/contact?type=quotation">Request a quotation {{ arrow() }}</a></div>
+  {% endif %}
+  <p class="muted-s" style="margin-top:34px">Listings describe products TIG Group trades. They do not indicate stock, availability or price, which are confirmed only in a written quotation.</p>
+</section></div>
+{% endblock %}

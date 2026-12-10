@@ -1,0 +1,10 @@
+# Replace with TIG Group's domain. Caddy obtains and renews the TLS certificate automatically.
+www.tiggroup.example {
+	encode zstd gzip
+	@static path /static/*
+	header @static Cache-Control "public, max-age=604800"
+	reverse_proxy app:8000
+}
+tiggroup.example {
+	redir https://www.tiggroup.example{uri} permanent
+}

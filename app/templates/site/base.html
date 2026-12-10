@@ -1,0 +1,77 @@
+{%- from "site/macros.html" import arrow, blk -%}
+<!doctype html>
+<html lang="en" data-t="{{ settings.SITE_TEMPLATE }}" data-m="{{ settings.SITE_MODE }}"{% if settings.SHOW_TEMPLATE_SWITCHER %} data-switcher{% endif %}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ title }}</title>
+<meta name="description" content="{{ description }}">
+<link rel="canonical" href="{{ canonical }}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TIG Group">
+<meta property="og:title" content="{{ title }}">
+<meta property="og:description" content="{{ description }}">
+<meta property="og:url" content="{{ canonical }}">
+<meta property="og:image" content="{{ settings.SITE_URL }}/static/img/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+{% if settings.GSC_VERIFICATION %}<meta name="google-site-verification" content="{{ settings.GSC_VERIFICATION }}">{% endif %}
+{% if settings.ENV != 'production' %}<meta name="robots" content="noindex">{% endif %}
+<script src="/assets/boot.js"></script>
+<link rel="icon" type="image/png" href="/assets/logo-64.png">
+<link rel="apple-touch-icon" href="/assets/logo-192.png">
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/platform.css">
+{% block head %}{% endblock %}
+<script type="application/ld+json">{{ org_jsonld | safe }}</script>
+{% if settings.GA_MEASUREMENT_ID %}<script async src="https://www.googletagmanager.com/gtag/js?id={{ settings.GA_MEASUREMENT_ID }}"></script>
+<script src="/static/js/analytics.js" data-ga="{{ settings.GA_MEASUREMENT_ID }}"></script>{% endif %}
+</head>
+<body>
+<a class="skiplink" href="#main">Skip to content</a>
+<div class="pre" id="pre"><div class="pre-in"><img class="lmark" src="/assets/logo-512.png" alt="TIG Group logo"><span>TIG GROUP</span><div class="pre-bar"><b></b></div></div></div>
+<div class="topfix" id="topfix">
+{% if settings.SHOW_TEMPLATE_SWITCHER %}<div id="demo-switcher"></div>{% endif %}
+{% if has_drafts %}<div class="draftbar" role="note">Preview: some text is awaiting TIG Group approval and is hidden on the live site until approved.</div>{% endif %}
+<header class="site"><div class="wrap">
+  <nav aria-label="Main">
+    <a class="logo" href="/"><img class="lmark" src="/assets/logo-512.png" alt="TIG Group logo"><span>TIG</span></a>
+    <div class="menu" id="menu">
+      {% for href, label in nav %}<a href="{{ href }}"{% if (href == '/' and path == '/') or (href != '/' and path.startswith(href)) %} class="act" aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}
+      <a href="/portal" class="signin">Sign in</a>
+    </div>
+    <a class="btn sm" href="/contact?type=quotation">Get a Quote {{ arrow() }}</a>
+    <button class="burger" id="burger" aria-label="Menu" aria-controls="menu" aria-expanded="false">&#9776;</button>
+  </nav>
+</div><div id="pline"></div></header>
+</div>
+
+<main id="main">{% block main %}{% endblock %}</main>
+
+<footer><div class="wrap">
+  <div class="nlrow reveal">
+    <div><h3>Stay ahead of the market</h3><p>Commodity and logistics updates from the TIG team, straight to your inbox.</p></div>
+    <form class="nl js-subscribe" novalidate>
+      <label class="skiplink" for="nl-email">Email address</label>
+      <input id="nl-email" type="email" name="email" required placeholder="Your email address" autocomplete="email">
+      <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn" type="submit">Subscribe {{ arrow() }}</button>
+      <p class="nl-note">By subscribing you agree that TIG Group may email you updates. Unsubscribe at any time.</p>
+      <div class="ok" role="status"></div>
+    </form>
+  </div>
+  <div class="fgrid">
+    <div><a class="logo" href="/" style="color:var(--text)"><img class="lmark" src="/assets/logo-512.png" alt="TIG Group logo"><span>TIG</span></a>
+      <p style="margin-top:18px;max-width:320px">Metals, commodities and integrated logistics for a connected world.</p>
+      {% set socials = settings.SOCIAL.items()|selectattr(1)|list %}
+      {% if socials %}<div class="social">{% for name, url in socials %}<a href="{{ url }}" rel="noopener" target="_blank" aria-label="{{ name|capitalize }}">{{ {'linkedin':'in','facebook':'f','instagram':'ig','x':'X','youtube':'yt'}.get(name, name[:2]) }}</a>{% endfor %}</div>{% endif %}</div>
+    <div><h4>Company</h4><p><a href="/about">About</a></p><p><a href="/divisions">Divisions</a></p><p><a href="/compliance">Licences &amp; compliance</a></p><p><a href="/contact">Contact</a></p></div>
+    <div><h4>Services</h4><p><a href="/commodities">Commodities</a></p><p><a href="/logistics">Logistics</a></p><p><a href="/customs">Customs</a></p><p><a href="/portal#/shipments">Track a shipment</a></p></div>
+    <div><h4>Contact</h4>{{ blk(b, 'site.contact_email', 'p') }}{{ blk(b, 'site.contact_phone', 'p') }}{{ blk(b, 'site.address', 'p') }}<p><a href="/portal">Customer sign in</a></p></div>
+  </div>
+  <div class="copy"><span>&copy; {{ year }} Global TIGS Holdings Limited. All rights reserved.</span><span>Website information is not a commercial offer. Prices and terms are confirmed only in a written quotation.</span></div>
+</div></footer>
+<script src="/assets/app.js"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>
