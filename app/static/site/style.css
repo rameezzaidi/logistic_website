@@ -728,5 +728,5 @@ html[data-m="light"] .mlogo{filter:drop-shadow(0 18px 30px rgba(0,0,0,.28))}
 .bigtype .bt-run span{display:inline-block;background-size:100% 100%,220% 100%;animation:shine 6s linear infinite}
 @keyframes shine{from{background-position:0 0,0% 0}to{background-position:0 0,-220% 0}}
 
-/* logo: black outlines stay visible on dark backgrounds */
-img[src*="logo-"]:not(.gh){filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff) drop-shadow(0 0 6px rgba(255,255,255,.3))!important}
+/* header logo: black outlines stay visible on dark backgrounds */
+header.site .logo .lmark{filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff) drop-shadow(0 0 6px rgba(255,255,255,.3))!important}

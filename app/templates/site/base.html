@@ -35,7 +35,7 @@
 {% if has_drafts %}<div class="draftbar" role="note">Preview: some text is awaiting TIG Group approval and is hidden on the live site until approved.</div>{% endif %}
 <header class="site"><div class="wrap">
   <nav aria-label="Main">
-    <a class="logo" href="/"><img class="lmark" src="/assets/logo-512.png" alt="TIG Group logo"><span>TIG</span></a>
+    <a class="logo" href="/"><img class="lmark" src="/assets/logo-header.png" alt="TIG Group logo"><span>TIG</span></a>
     <div class="menu" id="menu">
       {% for href, label in nav %}<a href="{{ href }}"{% if (href == '/' and path == '/') or (href != '/' and path.startswith(href)) %} class="act" aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}
       <a href="/portal" class="signin">Sign in</a>

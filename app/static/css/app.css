@@ -404,6 +404,3 @@ dialog.palette::backdrop { background: rgba(5,5,6,.6); backdrop-filter: blur(4px
 @media (forced-colors: active) { .hbar .fil, .chart .line { forced-color-adjust: none; } }
 .searchbtn span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 @media (max-width: 560px) { .searchbtn { flex: 0 1 auto; } .searchbtn span { display: none; } }
-
-/* logo: black outlines stay visible on dark backgrounds */
-img[src*="logo-"]:not(.gh){filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff) drop-shadow(0 0 6px rgba(255,255,255,.3))!important}
